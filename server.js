@@ -6,10 +6,10 @@ const crypto = require("crypto");
 
 const PORT = process.env.PORT || 3000;
 const API_KEY = process.env.AI_API_KEY;           // Gemini API 키
-const PASSWORD = process.env.CHAT_PASSWORD;       // 접속 비밀번호
+const PASSWORD = process.env.CHAT_PASSWORD; ||"test1234"; // 접속 비밀번호
 const MODEL = process.env.AI_MODEL || "gemini-2.5-flash"; // 필요하면 바꿀 수 있어요
 
-if (!API_KEY || !PASSWORD) {
+if (!API_KEY) {
   console.error("AI_API_KEY와 CHAT_PASSWORD를 모두 설정해야 해요. README.md를 확인해 주세요.");
   process.exit(1);
 }
